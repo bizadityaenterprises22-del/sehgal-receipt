@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sehgal Autoriders Pvt. Ltd. — Visit Confirmation & GST Tax Invoice Desk</title>
+  <style>
+    :root {
+      --primary: #0b2545;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 12px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    .container { width: 100%; max-width: 480px; background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid var(--border); overflow: hidden; }
+    
+    .header { background: var(--primary); color: #fff; padding: 18px 16px; text-align: center; }
+    .header h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 3px; }
+    .header p { font-size: 12px; color: #94a3b8; }
+    
+    .badge-bar { background: #f0fdf4; border-bottom: 1px solid #bbf7d0; color: #166534; padding: 10px 14px; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; }
+    
+    .form-body { padding: 16px 14px; }
+    
+    .section-title { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; margin-top: 14px; }
+    .section-title:first-of-type { margin-top: 0; }
+    
+    /* Verified Visit Card */
+    .detail-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 40px 14px 12px; position: relative; }
+    .edit-toggle-btn { position: absolute; top: 9px; right: 12px; font-size: 11.5px; font-weight: 700; color: var(--accent); background: #f0fdfa; border: 1px solid var(--accent); padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+    .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .detail-val { font-weight: 800; color: var(--primary); font-size: 14px; }
+    .input-edit { display: none; width: 60%; padding: 5px 8px; border-radius: 6px; border: 1.5px solid var(--border); font-size: 13.5px; font-weight: 800; color: var(--primary); text-align: right; background: #fff; }
+    .input-edit:focus { outline: none; border-color: var(--accent); }
+    
+    /* Date Selection Pills */
+    .date-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .date-pill { padding: 7px 12px; border-radius: 20px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 800; color: #334155; cursor: pointer; transition: 0.15s; }
+    .date-pill.active { border-color: var(--accent); background: #f0fdfa; color: var(--accent); box-shadow: 0 2px 5px rgba(15,118,110,0.15); }
+
+    /* Universal Android Installed UPI Scanner Button */
+    .btn-native-upi { width: 100%; padding: 12px; border-radius: 10px; border: 1.5px solid #6366f1; background: #eef2ff; color: #4338ca; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(99,102,241,0.15); cursor: pointer; }
+    .btn-native-upi:active { background: #e0e7ff; }
+
+    /* 9-App Launcher Grid using native <a> tags for 100% Android Webview reliability */
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .app-card { padding: 10px 4px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #fff; font-size: 11px; font-weight: 800; color: #1e293b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.03); cursor: pointer; transition: 0.12s; }
+    .app-card:active { background: #f1f5f9; transform: scale(0.96); }
+    .app-svg { width: 24px; height: 24px; display: block; }
+
+    /* Dual Dedicated Auto-Upload Buttons */
+    .upload-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; }
+    .upload-buttons { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-action-upload { flex: 1; padding: 16px 8px; border-radius: 12px; border: 2px solid var(--accent); background: #f0fdfa; color: var(--accent); font-size: 13px; font-weight: 800; text-align: center; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 3px 8px rgba(15,118,110,0.12); }
+    .btn-action-upload:active { background: #ccfbf1; }
+    .btn-action-upload input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .upload-icon-large { font-size: 28px; }
+    
+    /* Upload Spinner Overlay */
+    .upload-spinner-wrap { display: none; padding: 24px; text-align: center; }
+    .spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--accent); border-radius: 50%; width: 40px; height: 40px; animation: spin 0.7s linear infinite; margin: 0 auto 12px auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .footer { text-align: center; padding: 14px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: #f8fafc; }
+    .success-screen { display: none; padding: 40px 18px; text-align: center; }
+    .success-icon { font-size: 56px; color: var(--success); margin-bottom: 12px; }
+    .success-title { font-size: 21px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .success-text { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>SEHGAL AUTORIDERS PVT. LTD.</h1>
+    <p>Authorized Maruti Suzuki Dealership | Accounts & Billing Desk</p>
+  </div>
+  
+  <div class="badge-bar">
+    <span>🛡️</span>
+    <span>Official Visit Confirmation & GST Tax Invoice Portal</span>
+  </div>
+
+  <div class="form-body" id="formWrap">
+    
+    <!-- 1. Verified Dealership Visit Card -->
+    <div class="section-title">1. Your Dealership Visit</div>
+    <div class="detail-card">
+      <button type="button" class="edit-toggle-btn" id="editToggle" onclick="toggleEdit()">✏️ Edit</button>
+      
+      <div class="detail-row">
+        <span class="detail-label">Customer:</span>
+        <span class="detail-val" id="dispName">Valued Customer</span>
+        <input type="text" id="inputName" class="input-edit" placeholder="Your name" oninput="updateName(this.value)" />
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Vehicle No:</span>
+        <span class="detail-val" id="dispReg">MH14MC1554</span>
+        <input type="text" id="inputReg" class="input-edit" placeholder="MH14MC1554" oninput="updateReg(this.value)" />
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Model:</span>
+        <span class="detail-val" id="dispModel">Swift VXi</span>
+        <input type="text" id="inputModel" class="input-edit" placeholder="Swift VXi" oninput="updateModel(this.value)" />
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Registered Mobile:</span>
+        <span class="detail-val" id="dispMobile">+91 8888869529</span>
+        <input type="tel" id="inputMobile" class="input-edit" placeholder="8888869529" oninput="updateMobile(this.value)" />
+      </div>
+
+      <div style="padding-top: 8px;">
+        <span class="detail-label">Select Your Visit Date (to find receipt easily):</span>
+        <div class="date-pills" id="datePills">
+          <div class="date-pill active" onclick="selectDate(this, '28-Aug-2026')">28-Aug-2026</div>
+          <div class="date-pill" onclick="selectDate(this, '15-Jul-2026')">15-Jul-2026</div>
+          <div class="date-pill" onclick="selectDate(this, '02-Jun-2026')">02-Jun-2026</div>
+        </div>
+        <input type="hidden" id="selectedDate" value="28-Aug-2026" />
+        <div id="otherDateWrap" style="display:none; margin-top:8px;">
+          <input type="date" id="otherDate" onchange="setOtherDate(this.value)" style="width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border); font-size:14px; font-weight:700; color:var(--primary); background:#fff;" />
+          <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Enter the date you visited us (Ravi 02-09: "if it is other visit - let customer enter the visit date").</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Step 1: Open Installed Payment Apps -->
+    <div class="section-title">2. Search receipt in your payment app on selected date:</div>
+    
+    <!-- Installed-UPI-app chooser (Ravi 02-09 12:37: "that was excellent"). Android lists ONLY the UPI
+         apps on this phone for upi://pay. NO payee, NO amount -> nothing can be paid (the earlier
+         version carried Sehgal's VPA and opened a pay screen - that part stays removed). -->
+    <a href="upi://pay" class="btn-native-upi" id="upiChooser">
+      <span>⚡</span>
+      <span>Tap to see the UPI apps on this phone</span>
+    </a>
+    <p style="font-size:11.5px;color:var(--muted);margin:-4px 2px 10px;line-height:1.5;">Pick the app you paid with, then open its History / Transactions. This does not start any payment.</p>
+
+    <!-- 9 Popular Payment Apps Grid with Direct Working Android Intent Links -->
+    <div class="app-grid">
+      
+      <!-- 1. Google Pay -->
+      <a href="intent://#Intent;package=com.google.android.apps.nbu.paisa.user;scheme=tez;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <path fill="#4285F4" d="M45.1 20H24v8.5h12c-.5 2.8-2.1 5.2-4.5 6.8l7.3 5.7c4.3-4 6.7-9.8 6.7-16 0-1.7-.2-3.3-.4-5z"/>
+          <path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5 2.3-8.7 2.3-6.7 0-12.4-4.5-14.4-10.7l-7.5 5.8C6.1 41.8 14.4 48 24 48z"/>
+          <path fill="#FBBC05" d="M9.6 28.1c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.5-5.8C.8 16.3 0 20 0 23.3s.8 7 2.1 10.6l7.5-5.8z"/>
+          <path fill="#EA4335" d="M24 9.2c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C36 2.2 30.5 0 24 0 14.4 0 6.1 6.2 2.1 14.7l7.5 5.8C11.6 13.7 17.3 9.2 24 9.2z"/>
+        </svg>
+        <span>Google Pay</span>
+      </a>
+
+      <!-- 2. PhonePe -->
+      <a href="intent://#Intent;package=com.phonepe.app;scheme=phonepe;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#5f259f"/>
+          <path fill="#fff" d="M25.7 13h-4.3c-.6 0-1.1.5-1.1 1.1v19.8c0 .6.5 1.1 1.1 1.1h4.3c.6 0 1.1-.5 1.1-1.1V14.1c0-.6-.5-1.1-1.1-1.1z"/>
+          <path fill="#fff" d="M34.2 18.5h-5.2c-.6 0-1.1.5-1.1 1.1v14.3c0 .6.5 1.1 1.1 1.1h5.2c.6 0 1.1-.5 1.1-1.1V19.6c0-.6-.5-1.1-1.1-1.1z"/>
+        </svg>
+        <span>PhonePe</span>
+      </a>
+
+      <!-- 3. Paytm -->
+      <a href="intent://#Intent;package=net.one97.paytm;scheme=paytmmp;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#002e6e"/>
+          <path fill="#00b9f5" d="M12 28h5v-8h-5v8zm8-12h5v20h-5V16zm8 6h5v14h-5V22z"/>
+        </svg>
+        <span>Paytm</span>
+      </a>
+
+      <!-- 4. Navi UPI -->
+      <a href="intent://#Intent;package=com.naviapp;scheme=navi;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#00c067"/>
+          <path fill="#fff" d="M14 16h6l8 16h-6l-8-16zm14 0h6v16h-6V16z"/>
+        </svg>
+        <span>Navi UPI</span>
+      </a>
+
+      <!-- 5. Super.money -->
+      <a href="intent://#Intent;package=com.supermoney.app;scheme=supermoney;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#ffdd00"/>
+          <path fill="#000" d="M16 16h16v5H16zm0 8h16v5H16zm0 8h10v5H16z"/>
+        </svg>
+        <span>Super.money</span>
+      </a>
+
+      <!-- 6. BHIM UPI -->
+      <a href="intent://#Intent;package=in.org.npci.upiapp;scheme=bhim;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#0f7938"/>
+          <path fill="#f37023" d="M14 14l10 20 10-20H14z"/>
+        </svg>
+        <span>BHIM UPI</span>
+      </a>
+
+      <!-- 7. CRED -->
+      <a href="intent://#Intent;package=com.dreamplug.androidapp;scheme=cred;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#121212"/>
+          <path fill="#fff" d="M14 14h20v6H14zm0 9h20v6H14zm0 9h14v6H14z"/>
+        </svg>
+        <span>CRED</span>
+      </a>
+
+      <!-- 8. Amazon Pay -->
+      <a href="intent://#Intent;package=in.amazon.mShop.android.shopping;scheme=amazon;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="8" fill="#ff9900"/>
+          <path fill="#111" d="M12 28c8 4 16 4 24 0-4 4-12 6-24 0z"/>
+        </svg>
+        <span>Amazon Pay</span>
+      </a>
+
+      <!-- 9. WhatsApp Pay -->
+      <a href="intent://#Intent;package=com.whatsapp;scheme=whatsapp;end" class="app-card">
+        <svg class="app-svg" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#25d366"/>
+          <path fill="#fff" d="M34 29.5c-.5 1.5-2.5 2.8-4 3-1 .2-2.4.3-7.5-1.8-6.5-2.7-10.7-9.3-11-9.7-.3-.5-2.5-3.4-2.5-6.5 0-3.1 1.6-4.6 2.2-5.3.6-.6 1.4-.8 2-.8.5 0 1 .1 1.4.1.5 0 1.1-.2 1.7 1.3.6 1.5 2.1 5.3 2.3 5.7.2.4.3.9.1 1.4-.3.5-.5.8-.8 1.1-.3.4-.7.8-1 1.1-.3.4-.7.8-.3 1.5.4.7 1.8 3 3.9 4.8 2.7 2.4 5 3.1 5.7 3.5.7.3 1.1.3 1.6-.2.4-.5 1.7-2 2.2-2.7.5-.7 1-.6 1.7-.3.7.3 4.4 2.1 5.1 2.5.7.4 1.2.6 1.4.9.2.4.2 2.1-.3 3.6z"/>
+        </svg>
+        <span>WhatsApp Pay</span>
+      </a>
+
+    </div>
+
+    <div id="appMsg" style="display:none;font-size:12.5px;color:#7c2d12;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;margin:-6px 0 12px;line-height:1.5;"></div>
+
+    <!-- 3. Dual Auto-Upload Buttons (Instant Auto-Upload on File Selection) -->
+    <div class="section-title">3. Attach Payment Screenshot or Receipt</div>
+    <div class="upload-box" id="uploadBox">
+      <div class="upload-buttons">
+        <!-- Button A: Open Gallery / Screenshots -->
+        <label class="btn-action-upload">
+          <span class="upload-icon-large">🖼️</span>
+          <span>Open Gallery / Screenshot</span>
+          <input type="file" id="galleryInput" accept="image/*" onchange="executeInstantAutoUpload(this.files[0])" />
+        </label>
+        
+        <!-- Button B: Open Direct Camera -->
+        <label class="btn-action-upload">
+          <span class="upload-icon-large">📷</span>
+          <span>Take Photo of Receipt</span>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="executeInstantAutoUpload(this.files[0])" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Upload Spinner -->
+    <div class="upload-spinner-wrap" id="spinnerWrap">
+      <div class="spinner"></div>
+      <div style="font-size:14px; font-weight:800; color:var(--accent);">Instant Uploading & Verifying Receipt...</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Connecting to accounts ledger...</div>
+    </div>
+
+  </div>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successWrap">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Confirmation Received!</div>
+    <div class="success-text">
+      Thank you for sharing your payment confirmation. Your details and receipt have been recorded with our accounts team.<br/><br/>
+      Your official stamped GST Tax Invoice is being processed.
+    </div>
+  </div>
+
+  <!-- Error Screen - shown ONLY when the receipt did not reach us (never a fake success) -->
+  <div class="success-screen" id="errorWrap">
+    <div class="success-icon" style="color:#dc2626;">⚠️</div>
+    <div class="success-title">Receipt not sent yet</div>
+    <div class="success-text" id="errorMsg">Your receipt could not reach our accounts team. Please check your internet and try again.</div>
+    <button type="button" onclick="retryUpload()" style="margin-top:16px;padding:12px 22px;border-radius:10px;border:1.5px solid var(--accent);background:#f0fdfa;color:var(--accent);font-weight:800;font-size:14px;cursor:pointer;">Try again</button>
+    <div class="success-text" style="margin-top:14px;font-size:12.5px;">Or simply send the screenshot in this WhatsApp chat using the 📎 button.</div>
+  </div>
+
+  <div class="footer">
+    Sehgal Autoriders Pvt. Ltd. • Maruti Suzuki Authorized Dealership
+  </div>
+</div>
+
+<script>
+  let isEditing = false;
+
+  function cleanPhone(raw) {
+    if (!raw) return "";
+    let s = raw.toString().replace(/\D/g, "");
+    if (s.length > 10) s = s.slice(-10);
+    return s;
+  }
+
+  // 🔗 LINK TOKEN — the Pingmate template carries ONE dynamic URL-button variable:
+  //   ?t=base64url("REG|MOBILE|NAME|MODEL|d1,d2,d3")   built by make_receipt_links.py from the CRM
+  //   (MODEL pins which of the customer's vehicles came that day - Ravi, 02-09 12:17; 4-field tokens still work)
+  //   (SEHGL parent only, July+Aug 2026, dates only — never a branch name).  Ravi, 02-09-2026.
+  // 26-11-2026: the page lives on GitHub Pages; its server part is our own cloud function (was /api/*).
+  var RECEIPT_API = 'https://tiwfuwfzjxcsbrifcdpu.supabase.co/functions/v1/receipt-site';
+  var rn = '', mob = '', name = '', model = '', datesParam = '';
+  (function init() {
+  const params = new URLSearchParams(window.location.search);
+  // Campaign button carries the SHORT KEY (?t=MH14MC1554-FF5B): resolve it server-side to the full token.
+  if (/^[A-Za-z0-9]{5,12}-[A-Za-z0-9]{4}$/.test(params.get('t') || '')) { fetch(RECEIPT_API + '/link?key=' + encodeURIComponent(params.get('t').toUpperCase())).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { location.replace(j && j.token ? '?t=' + encodeURIComponent(j.token) : location.pathname); }).catch(function () { location.replace(location.pathname); }); return; }
+  let tokReg = '', tokMob = '', tokName = '', tokModel = '', tokDates = '';
+  if (params.get('t')) {
+    try {
+      const t = params.get('t').replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(t + '='.repeat((4 - t.length % 4) % 4));
+      const raw = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      const parts = raw.split('|');
+      if (parts.length >= 5) { [tokReg, tokMob, tokName, tokModel, tokDates] = parts; }
+      else { [tokReg, tokMob, tokName, tokDates] = parts; }
+    } catch (e) { console.log('token notice:', e); }
+  }
+  rn = params.get('rn') || params.get('v') || params.get('reg') || tokReg || '';
+  mob = params.get('m') || params.get('phone') || tokMob || '';
+  name = params.get('n') || params.get('name') || tokName || '';
+  model = params.get('model') || params.get('mod') || tokModel || '';
+  datesParam = params.get('dates') || params.get('d') || tokDates || '';
+
+  // (02-09-2026 15:15) the localStorage 'remember last visitor' fallback was removed: on a shared phone it
+  // showed the previous customer's vehicle. No token = neutral screen, always.
+
+  // No token/params (bare site or the old static button): show a neutral screen, never another
+  // customer's vehicle (02-09-2026 14:55).
+  if (!rn || !mob) {
+    document.getElementById('formWrap').innerHTML = '<div style="padding:28px 10px;text-align:center;">' +
+      '<div style="font-size:48px;margin-bottom:10px;">📱</div>' +
+      '<div style="font-size:19px;font-weight:800;color:var(--primary);margin-bottom:8px;">Please use your personal link</div>' +
+      '<div style="font-size:13.5px;color:var(--muted);line-height:1.6;">Tap any reply button in our WhatsApp message and we will send you a link made for your vehicle. It opens this page with your details already filled in.</div></div>';
+    return;
+  }
+  if (!model) model = "";
+  if (!name) name = "Valued Customer";
+
+  document.getElementById('dispName').innerText = name;
+  document.getElementById('inputName').value = name;
+  document.getElementById('dispReg').innerText = rn.toUpperCase();
+  document.getElementById('inputReg').value = rn.toUpperCase();
+  document.getElementById('dispMobile').innerText = "+91 " + cleanPhone(mob);
+  document.getElementById('inputMobile').value = cleanPhone(mob);
+  document.getElementById('dispModel').innerText = model;
+  document.getElementById('inputModel').value = model;
+  renderVisits(rn.toUpperCase(), datesParam);
+
+
+  })();
+
+  function updateName(val) {
+    document.getElementById('dispName').innerText = val.trim() || 'Valued Customer';
+  }
+
+  function toggleEdit() {
+    isEditing = !isEditing;
+    const btn = document.getElementById('editToggle');
+    const displays = ['dispName', 'dispReg', 'dispModel', 'dispMobile'];
+    const inputs = ['inputName', 'inputReg', 'inputModel', 'inputMobile'];
+
+    if (isEditing) {
+      btn.innerText = '💾 Done';
+      displays.forEach(id => document.getElementById(id).style.display = 'none');
+      inputs.forEach(id => document.getElementById(id).style.display = 'block');
+    } else {
+      btn.innerText = '✏️ Edit';
+      displays.forEach(id => document.getElementById(id).style.display = 'block');
+      inputs.forEach(id => document.getElementById(id).style.display = 'none');
+    }
+  }
+
+  function updateReg(val) {
+    const cleanReg = val.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    document.getElementById('dispReg').innerText = cleanReg || '---';
+    renderVisits(cleanReg);
+    localStorage.setItem('sehgal_last_reg', cleanReg);
+  }
+
+  function updateModel(val) {
+    document.getElementById('dispModel').innerText = val || 'Maruti Suzuki';
+  }
+
+  function updateMobile(val) {
+    const cleanM = cleanPhone(val);
+    document.getElementById('dispMobile').innerText = cleanM ? ("+91 " + cleanM) : '---';
+    localStorage.setItem('sehgal_last_mob', cleanM);
+  }
+
+  function renderVisits(reg, customDates) {
+    const container = document.getElementById('datePills');
+    container.innerHTML = '';
+    
+    // Dates ONLY — never a branch / dealer name (Ravi, 02-09-2026). Max 3, from the link.
+    let dList = customDates
+      ? customDates.split(',').map(s => s.replace(/\s*\(.*?\)\s*/g, '').trim()).filter(Boolean).slice(0, 3)
+      : [];
+
+    dList.forEach((d, idx) => {
+      const cleanD = d.trim();
+      const div = document.createElement('div');
+      div.className = 'date-pill ' + (idx === 0 ? 'active' : '');
+      div.innerText = cleanD;
+      div.onclick = function() { selectDate(this, cleanD); };
+      container.appendChild(div);
+      if (idx === 0) document.getElementById('selectedDate').value = cleanD;
+    });
+
+    const otherDiv = document.createElement('div');
+    otherDiv.className = 'date-pill';
+    otherDiv.innerText = 'Other Visit';
+    otherDiv.onclick = function() { selectDate(this, 'Other Visit'); };
+    container.appendChild(otherDiv);
+  }
+
+  function selectDate(el, val) {
+    document.querySelectorAll('.date-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selectedDate').value = val;
+    const wrap = document.getElementById('otherDateWrap');
+    if (val === 'Other Visit') {
+      const inp = document.getElementById('otherDate');
+      inp.max = new Date().toISOString().slice(0, 10);
+      wrap.style.display = 'block';
+      if (inp.value) setOtherDate(inp.value); else inp.focus();
+    } else {
+      wrap.style.display = 'none';
+    }
+  }
+  function setOtherDate(iso) {
+    if (!iso) { document.getElementById('selectedDate').value = 'Other Visit'; return; }
+    const d = new Date(iso + 'T00:00:00');
+    const txt = String(d.getDate()).padStart(2, '0') + '-' + d.toLocaleString('en-GB', { month: 'short' }) + '-' + d.getFullYear();
+    document.getElementById('selectedDate').value = txt + ' (customer entered)';
+  }
+
+  // 🚀 Instant Auto-Upload on File Selection
+  function executeInstantAutoUpload(file) {
+    if (!file) return;
+
+    document.getElementById('uploadBox').style.display = 'none';
+    document.getElementById('spinnerWrap').style.display = 'block';
+
+    const reader = new FileReader();
+    reader.onload = async function(evt) {
+      const base64Data = evt.target.result;
+      const rNo = document.getElementById('dispReg').innerText.replace('---', '').trim();
+      const mNo = document.getElementById('dispMobile').innerText.replace(/[^0-9]/g, '').trim();
+      const vDate = document.getElementById('selectedDate').value;
+      const vModel = document.getElementById('dispModel').innerText.trim();
+
+      try {
+        const payload = {
+          reg_norm: rNo,
+          mobile: mNo,
+          model: vModel,
+          visit_date: vDate,
+          image_base64: base64Data,
+          ts: new Date().toISOString()
+        };
+
+        // Success ONLY when the server confirms it stored the receipt (02-09-2026, Ravi:
+        // "we don't want complaints" - never show "Confirmation Received" for a lost upload).
+        let resp = null;
+        try {
+          resp = await fetch(RECEIPT_API + '/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {
+          console.log("Upload network error:", e);
+        }
+
+        if (resp && resp.ok) {
+          document.getElementById('formWrap').style.display = 'none';
+          document.getElementById('successWrap').style.display = 'block';
+        } else {
+          const code = resp ? resp.status : 0;
+          showUploadError(code === 0
+            ? 'No internet connection right now. Please check your network and try again.'
+            : 'Our accounts desk could not receive the receipt just now (' + code + '). Please try again in a moment.');
+        }
+      } catch (err) {
+        showUploadError('Something went wrong while sending. Please try again.');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showUploadError(msg) {
+    document.getElementById('errorMsg').innerText = msg;
+    document.getElementById('spinnerWrap').style.display = 'none';
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successWrap').style.display = 'none';
+    document.getElementById('errorWrap').style.display = 'block';
+  }
+  function retryUpload() {
+    document.getElementById('errorWrap').style.display = 'none';
+    document.getElementById('uploadBox').style.display = 'block';
+    document.getElementById('formWrap').style.display = 'block';
+    document.getElementById('uploadBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // 📋 AUTO-CLIPBOARD SCREENSHOT DETECTION (When customer switches back after screenshotting)
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && navigator.clipboard && navigator.clipboard.read) {
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          for (const type of item.types) {
+            if (type.startsWith('image/')) {
+              const blob = await item.getType(type);
+              executeInstantAutoUpload(blob);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Clipboard read permission notice
+      }
+    }
+  });
+
+  // Paste Event Listener
+  window.addEventListener('paste', function(e) {
+    if (e.clipboardData && e.clipboardData.items) {
+      for (let i = 0; i < e.clipboardData.items.length; i++) {
+        if (e.clipboardData.items[i].type.indexOf('image') !== -1) {
+          const blob = e.clipboardData.items[i].getAsFile();
+          executeInstantAutoUpload(blob);
+          break;
+        }
+      }
+    }
+  });
+
+  // 📲 APP LAUNCH v4 (02-09-2026 17:12) - scheme first (opens the installed app - proven on Ravi's phone),
+  // then market:// (Play Store app page for a NOT-installed app, Ravi's choice), then the web Play Store.
+  // No intent: URIs - WhatsApp's in-app browser ignores them (measured). Every tap still reports to /api/tile_log.
+  // (old header:) scheme first (the method that opened apps on Ravi's phone
+  // inside WhatsApp at 15:38), package intent + Play Store as backup (the v1 method), and every tap
+  // REPORTS what the phone did to /api/tile_log so the launcher is tuned from device facts.
+  const PKG_FIX = { 'com.supermoney.app': 'money.super.payments' };   // super.money's real package
+  const IOS_SCHEMES = {
+    'com.google.android.apps.nbu.paisa.user': 'gpay://', 'com.phonepe.app': 'phonepe://',
+    'net.one97.paytm': 'paytmmp://', 'com.naviapp': 'navi://', 'money.super.payments': 'supermoney://',
+    'in.org.npci.upiapp': 'bhim://', 'com.dreamplug.androidapp': 'cred://',
+    'in.amazon.mShop.android.shopping': 'amazon://', 'com.whatsapp': 'whatsapp://'
+  };
+  const APP_SCHEMES = {
+    'com.google.android.apps.nbu.paisa.user': 'tez://upi/pay',
+    'com.phonepe.app': 'phonepe://pay',
+    'net.one97.paytm': 'paytmmp://pay',
+    'com.naviapp': 'navi://upi/pay',
+    'money.super.payments': 'supermoney://upi/pay',
+    'in.org.npci.upiapp': 'upi://pay',
+    'com.dreamplug.androidapp': 'credpay://upi/pay',
+    'in.amazon.mShop.android.shopping': 'amazonpay://upi/pay',
+    'com.whatsapp': 'upi://pay'
+  };
+  const APP_NAMES = { 'com.google.android.apps.nbu.paisa.user': 'Google Pay', 'com.phonepe.app': 'PhonePe', 'net.one97.paytm': 'Paytm', 'com.naviapp': 'Navi UPI',
+    'money.super.payments': 'super.money', 'in.org.npci.upiapp': 'BHIM UPI', 'com.dreamplug.androidapp': 'CRED', 'in.amazon.mShop.android.shopping': 'Amazon Pay', 'com.whatsapp': 'WhatsApp Pay' };
+  function appMsg(html) { const el = document.getElementById('appMsg'); if (!el) return; el.innerHTML = html; el.style.display = html ? 'block' : 'none'; }
+  let tapSeq = 0, tapOpen = false, lastTapAt = 0, lastTapPkg = '';
+  function tileLog(event, extra) {
+    try {
+      const rec = Object.assign({ event: event, seq: tapSeq, ua: navigator.userAgent, url: location.href.slice(0, 80), visible: document.visibilityState }, extra || {});
+      const data = JSON.stringify(rec);
+      if (navigator.sendBeacon) { navigator.sendBeacon(RECEIPT_API + '/tile-log', new Blob([data], { type: 'text/plain' })); }
+      else { fetch(RECEIPT_API + '/tile-log', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: data, keepalive: true }); }
+    } catch (e) { /* never break the tap */ }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { tapOpen = true; tileLog('page-hidden-app-opened'); } });
+  function openApp(pkg, anchorNavigates) {
+    pkg = PKG_FIX[pkg] || pkg;
+    const ua = navigator.userAgent || '';
+    const scheme = APP_SCHEMES[pkg] || 'upi://pay';
+    const play = encodeURIComponent('https://play.google.com/store/apps/details?id=' + pkg);
+    const intentUri = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';S.browser_fallback_url=' + play + ';end';
+    const now = Date.now();
+    if (pkg === lastTapPkg && now - lastTapAt < 5000) { tileLog('tap-ignored-repeat', { pkg: pkg }); return false; }   // stop tap floods
+    lastTapAt = now; lastTapPkg = pkg; appMsg('');
+    tapSeq += 1; tapOpen = false;
+    const seq = tapSeq;
+    tileLog('tap', { pkg: pkg, scheme: scheme });
+    if (/Android/i.test(ua)) {
+      if (!anchorNavigates) window.location.href = scheme;  // step 1: app scheme -> opens the INSTALLED app (proven: GPay); with a real link the anchor already did it
+      setTimeout(function () {
+        if (seq !== tapSeq || tapOpen || document.visibilityState !== 'visible') return;
+        tileLog('scheme-no-effect-trying-market', { pkg: pkg });
+        window.location.href = 'market://details?id=' + pkg;   // step 2: not installed -> Play Store app page directly (Ravi 17:11)
+      }, 1500);
+      setTimeout(function () {
+        if (seq !== tapSeq || tapOpen || document.visibilityState !== 'visible') return;
+        tileLog('market-no-effect-trying-web-store', { pkg: pkg });
+        window.location.href = 'https://play.google.com/store/apps/details?id=' + pkg;   // step 3: Play Store web page
+      }, 3200);
+      setTimeout(function () {
+        if (seq !== tapSeq || tapOpen || document.visibilityState !== 'visible') return;
+        tileLog('nothing-opened', { pkg: pkg });
+        appMsg('<b>' + (APP_NAMES[pkg] || 'That app') + ' did not open.</b> It may not be installed on this phone. Please tap the app you actually paid with, or use <b>⚡ Tap to see the UPI apps on this phone</b> above.');
+      }, 4500);
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      window.location.href = IOS_SCHEMES[pkg] || 'upi://pay';
+    } else {
+      alert('Please open this page on your phone, where the payment app is installed.');
+    }
+    return false;
+  }
+  // Tiles are REAL links (href = the app scheme) so the launch is a plain anchor navigation inside the
+  // user's tap; the handler only arms the fallbacks (market:// -> web store -> message) and logs.
+  document.querySelectorAll('a.app-card[href^="intent://"]').forEach(a => {
+    const m = a.getAttribute('href').match(/package=([^;]+)/);
+    if (!m) return;
+    const pkg = PKG_FIX[m[1]] || m[1];
+    if (/Android/i.test(navigator.userAgent || '')) {
+      a.setAttribute('href', APP_SCHEMES[pkg] || 'upi://pay');
+      a.addEventListener('click', function(e) { openApp(pkg, true); });   // no preventDefault: the anchor itself navigates
+    } else {
+      a.setAttribute('href', '#');
+      a.addEventListener('click', function(e) { e.preventDefault(); openApp(pkg, false); });
+    }
+  });
+  const upiChooser = document.getElementById('upiChooser');
+  if (upiChooser) upiChooser.addEventListener('click', function () { tapSeq += 1; tapOpen = false; tileLog('tap', { pkg: 'upi-chooser', scheme: 'upi://pay' }); });
+</script>
+
+</body>
+</html>

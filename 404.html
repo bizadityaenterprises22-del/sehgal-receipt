@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sehgal Autoriders Pvt. Ltd.</title>
+<script>
+  // Short personal link https://receipt.sehgalautoriders.com/MH14MC1554-7K3Q -> the receipt page with ?t=<KEY>
+  // (the page itself turns the key into the full token). Anything else -> the receipt page.
+  (function () {
+    var parts = location.pathname.split('/').filter(Boolean);
+    var base = (parts.length > 1 && parts[0] === 'sehgal-receipt') ? '/sehgal-receipt/' : '/';
+    var last = parts.length ? parts[parts.length - 1] : '';
+    location.replace(/^[A-Za-z0-9]{5,12}-[A-Za-z0-9]{4}$/.test(last) ? base + '?t=' + last.toUpperCase() : base);
+  })();
+</script></head><body style="font-family:sans-serif;padding:24px">Opening your receipt page…</body></html>
